@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Books</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📚 Books List</h1>
+
+    <table border="1" width="100%" id="table">
+
+        <tr>
+            <th>Book ID</th>
+            <th>Book Name</th>
+            <th>Author</th>
+            <th>Action</th>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <a href="dashboard.html">⬅ Back to Dashboard</a>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+let books = JSON.parse(localStorage.getItem("books")) || [];
+
+let table = document.getElementById("table");
+
+if(books.length == 0){
+
+    table.innerHTML += `
+    <tr>
+        <td colspan="4" style="text-align:center;">
+            No Books Available
+        </td>
+    </tr>
+    `;
+
+}else{
+
+    books.forEach((b,index)=>{
+
+        table.innerHTML += `
+        <tr>
+
+            <td>${b.id}</td>
+
+            <td>${b.name}</td>
+
+            <td>${b.author}</td>
+
+            <td>
+                <button onclick="deleteBook(${index})">
+                    Delete
+                </button>
+            </td>
+
+        </tr>
+        `;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>View Books</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Books List</h1>
+
+<table border="1" width="100%" id="table">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Author</th>
+<th>Delete</th>
+</tr>
+
+</table>
+
+<br>
+
+<a href="dashboard.html">Back</a>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+
+let books=JSON.parse(localStorage.getItem("books"))||[];
+
+let table=document.getElementById("table");
+
+books.forEach((b,index)=>{
+
+table.innerHTML+=`
+<tr>
+
+<td>${b.id}</td>
+
+<td>${b.name}</td>
+
+<td>${b.author}</td>
+
+<td><button onclick="deleteBook(${index})">Delete</button></td>
+
+</tr>
+`;
+
+});
+
+</script>
+
+</body>
+</html>
